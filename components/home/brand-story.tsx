@@ -8,7 +8,7 @@ export function BrandStory() {
   return (
     <section className="on-dark overflow-hidden bg-forest text-ivory">
       <div className="grid lg:grid-cols-2">
-        <Parallax className="min-h-[24rem] sm:min-h-[32rem] lg:min-h-[48rem]">
+        <Parallax className="min-h-[20rem] sm:min-h-[28rem] lg:min-h-[48rem]">
           <Image
             src="/images/editorial/herbs-on-board.webp"
             alt="Turmeric root, herbs and a wooden spoon on a chopping board"
@@ -17,8 +17,10 @@ export function BrandStory() {
             className="object-cover object-right"
           />
         </Parallax>
-        <div className="relative px-5 pb-20 sm:px-10 lg:flex lg:flex-col lg:justify-center lg:py-24 lg:pl-20 lg:pr-16 xl:pl-28 xl:pr-24">
-          <div className="relative -mt-24 mb-12 aspect-[4/5] w-44 sm:w-56 lg:absolute lg:-left-28 lg:bottom-20 lg:mb-0 lg:mt-0 lg:w-48 xl:-left-36 xl:w-60">
+
+        <div className="relative px-5 pb-14 pt-10 sm:px-10 sm:pb-16 sm:pt-12 lg:flex lg:flex-col lg:justify-center lg:py-24 lg:pl-20 lg:pr-16 xl:pl-28 xl:pr-24">
+          {/* Floating arch card — inline on mobile, absolute on desktop */}
+          <div className="relative mb-8 aspect-[4/5] w-36 sm:w-48 lg:absolute lg:-left-28 lg:bottom-20 lg:mb-0 lg:w-48 xl:-left-36 xl:w-60">
             <div className="arch absolute inset-0 overflow-hidden bg-deep">
               <Image
                 src="/images/products/al-majoon-e-josh-studio.webp"
@@ -30,11 +32,12 @@ export function BrandStory() {
             </div>
             <ArchOutline className="-inset-2 size-[calc(100%+1rem)] text-gold" />
           </div>
+
           <Reveal className="lg:pl-16 xl:pl-10">
             <h2 className="title-lg max-w-[16ch]">
               Rooted in Ayurveda, Driven by Your Wellness
             </h2>
-            <div className="mt-7 max-w-[48ch] space-y-5 text-[1.0625rem] leading-relaxed text-ivory/85">
+            <div className="mt-6 max-w-[48ch] space-y-4 text-[1.0625rem] leading-relaxed text-ivory/85">
               <p>
                 AL MEHAR LIFE CARE is a Delhi-based maker of herbal and
                 Ayurvedic products for hair care and everyday wellness.
@@ -45,7 +48,7 @@ export function BrandStory() {
                 routine.
               </p>
             </div>
-            <ButtonLink href="/about" variant="gold" className="mt-9">
+            <ButtonLink href="/about" variant="gold" className="mt-8">
               Know Our Story
             </ButtonLink>
           </Reveal>

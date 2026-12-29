@@ -6,10 +6,10 @@ import { MessagePage } from "@/components/ui/message-page";
 
 export default function ErrorPage({
   error,
-  retry,
+  reset,
 }: {
   error: unknown;
-  retry: () => void;
+  reset: () => void;
 }) {
   useEffect(() => {
     console.error(error);
@@ -17,10 +17,10 @@ export default function ErrorPage({
 
   return (
     <MessagePage
-      title="This page didn’t load"
+      title="This page didn't load"
       text="Something went wrong on our side. Your cart is safe. Try again, or go back to the homepage."
     >
-      <Button onClick={() => retry()}>Try again</Button>
+      <Button onClick={() => reset()}>Try again</Button>
       <ButtonLink href="/" variant="outline">
         Go to the homepage
       </ButtonLink>

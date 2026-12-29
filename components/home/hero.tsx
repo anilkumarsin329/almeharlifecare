@@ -17,16 +17,16 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,#102820_12%,rgb(16_40_32/0.86)_46%,rgb(22_61_50/0.55))]" />
 
-      <div className="shell grid items-center gap-x-10 pt-12 sm:pt-16 lg:min-h-[min(46rem,calc(100svh-8rem))] lg:grid-cols-[1fr_1.12fr] lg:pt-0 xl:gap-x-16 3xl:min-h-[52rem]">
-        <div className="relative z-10 lg:py-16">
-          <h1 className="rise-in max-w-[15ch] text-[clamp(2.625rem,1.75rem+3.2vw,4.75rem)] leading-[1.02] text-ivory">
-            Nature’s Care for Your Health &amp; Hair
+      <div className="shell grid items-center gap-x-10 pt-10 sm:pt-14 lg:min-h-[min(46rem,calc(100svh-8rem))] lg:grid-cols-[1fr_1.12fr] lg:pt-0 xl:gap-x-16 3xl:min-h-[52rem]">
+        <div className="relative z-10 pb-6 lg:py-16">
+          <h1 className="rise-in max-w-[15ch] text-[clamp(2rem,1.4rem+3.2vw,4.75rem)] leading-[1.05] text-ivory">
+            Nature&apos;s Care for Your Health &amp; Hair
           </h1>
-          <p className="rise-in mt-6 max-w-[42ch] text-[1.0625rem] leading-relaxed text-ivory/85 [animation-delay:120ms] lg:text-lg">
+          <p className="rise-in mt-4 max-w-[42ch] text-[0.9375rem] leading-relaxed text-ivory/85 [animation-delay:120ms] sm:mt-6 sm:text-[1.0625rem] lg:text-lg">
             Discover a range of Ayurvedic products crafted for everyday hair
             care, wellness and vitality.
           </p>
-          <div className="rise-in mt-9 flex flex-wrap gap-3 [animation-delay:220ms]">
+          <div className="rise-in mt-6 flex flex-wrap gap-3 [animation-delay:220ms] sm:mt-9">
             <ButtonLink href="/shop" variant="gold">
               Shop Now
             </ButtonLink>

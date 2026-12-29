@@ -24,25 +24,23 @@ export function PageHero({
       <div
         className={`shell relative grid gap-x-12 ${image ? "lg:grid-cols-[1.2fr_1fr]" : ""}`}
       >
-        <div className="pb-12 pt-6 lg:pb-20 lg:pt-8">
+        <div className="pb-10 pt-5 lg:pb-20 lg:pt-8">
           <Breadcrumbs items={crumbs} />
-          <h1 className="title-lg rise-in mt-7 max-w-[18ch] lg:mt-12">
-            {title}
-          </h1>
+          <h1 className="title-lg rise-in mt-5 max-w-[18ch] lg:mt-12">{title}</h1>
           {children && (
-            <div className="rise-in mt-5 max-w-[54ch] text-[1.0625rem] leading-relaxed text-ivory/85 [animation-delay:100ms]">
+            <div className="rise-in mt-4 max-w-[54ch] text-[1.0625rem] leading-relaxed text-ivory/85 [animation-delay:100ms]">
               {children}
             </div>
           )}
         </div>
         {image && (
-          <div className="relative mx-auto aspect-[1.25] w-[88%] self-end sm:w-[70%] lg:mt-12 lg:aspect-[1.12] lg:w-full lg:max-w-[30rem]">
+          <div className="relative mx-auto aspect-[1.6] w-[80%] self-end sm:aspect-[1.25] sm:w-[65%] lg:mt-12 lg:aspect-[1.12] lg:w-full lg:max-w-[30rem]">
             <div className="arch absolute inset-0 overflow-hidden bg-deep">
               <Image
                 src={image.url}
                 alt={image.altText}
                 fill
-                sizes="(min-width: 1024px) 30rem, 88vw"
+                sizes="(min-width: 1024px) 30rem, 80vw"
                 loading="eager"
                 className="object-cover"
                 style={{ objectPosition: image.position }}

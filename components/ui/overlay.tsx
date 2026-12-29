@@ -10,7 +10,8 @@ const panelClass: Record<Placement, string> = {
   right: "ml-auto h-full w-full max-w-[27rem]",
   left: "mr-auto h-full w-[88%] max-w-[24rem]",
   top: "w-full self-start",
-  center: "m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-4xl rounded-card",
+  center:
+    "m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-[min(56rem,calc(100vw-2rem))] rounded-card overflow-y-auto",
 };
 
 const panelMotion: Record<Placement, Variants> = {
@@ -26,14 +27,7 @@ const panelMotion: Record<Placement, Variants> = {
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-/** Locks scroll, traps focus, closes on Escape and restores focus after. */
-function Panel({
-  label,
-  placement,
-  onClose,
-  className,
-  children,
-}: OverlayProps) {
+function Panel({ label, placement, onClose, className, children }: OverlayProps) {
   const ref = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
 
@@ -62,7 +56,7 @@ function Panel({
       if (event.key !== "Tab" || !panel) return;
       const focusable = [
         ...panel.querySelectorAll<HTMLElement>(FOCUSABLE),
-      ].filter((element) => element.offsetParent !== null);
+      ].filter((el) => el.offsetParent !== null);
       const first = focusable[0];
       const last = focusable.at(-1);
       if (!first || !last) return;
@@ -111,7 +105,8 @@ function Panel({
         exit="closed"
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className={cx(
-          "relative overflow-y-auto overscroll-contain bg-ivory shadow-soft outline-none",
+          "relative bg-ivory shadow-soft outline-none",
+          placement !== "center" && "overflow-y-auto overscroll-contain",
           panelClass[placement],
           className,
         )}

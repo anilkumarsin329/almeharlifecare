@@ -20,29 +20,29 @@ export function CartLineItem({
   const href = `/products/${product.handle}`;
 
   return (
-    <div className="flex gap-4 py-5 sm:gap-5">
+    <div className="flex gap-3 py-5 sm:gap-5">
       <Link
         href={href}
         onClick={onNavigate}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative aspect-[4/5] w-[5.5rem] shrink-0 self-start overflow-hidden rounded-xl bg-sand sm:w-24"
+        className="relative aspect-[4/5] w-20 shrink-0 self-start overflow-hidden rounded-xl bg-sand sm:w-24"
       >
         <ProductMedia image={product.images[0]} decorative sizes="96px" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <div>
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0 flex-1">
             <Link
               href={href}
               onClick={onNavigate}
-              className="font-display text-[1.25rem] font-medium leading-tight text-forest hover:text-bronze"
+              className="font-display text-[1.125rem] font-medium leading-tight text-forest hover:text-bronze sm:text-[1.25rem]"
             >
               <ProductName>{product.title}</ProductName>
             </Link>
             <p className="mt-1 text-sm text-muted">{product.size}</p>
           </div>
-          <p className="whitespace-nowrap font-medium text-forest tabular-nums">
+          <p className="shrink-0 font-medium text-forest tabular-nums">
             {formatMoney(rupees(total))}
           </p>
         </div>

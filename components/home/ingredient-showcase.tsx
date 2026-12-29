@@ -8,7 +8,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { cx } from "@/lib/format";
 import type { Ingredient } from "@/lib/types";
 
-/** A tablist: a serif index on desktop, a swipeable row of chips on mobile. */
 export function IngredientShowcase({
   ingredients,
 }: {
@@ -39,11 +38,12 @@ export function IngredientShowcase({
       </SectionHeading>
 
       <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-14">
+        {/* Tab list */}
         <div
           role="tablist"
           aria-label="Ingredients"
           onKeyDown={onKeyDown}
-          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:-mx-10 sm:px-10 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-forest/15 lg:px-0"
+          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-10 sm:px-10 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-forest/15 lg:px-0 lg:pb-0"
         >
           {ingredients.map((ingredient, position) => {
             const selected = position === index;
@@ -61,7 +61,7 @@ export function IngredientShowcase({
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setIndex(position)}
                 className={cx(
-                  "min-h-11 shrink-0 rounded-full border px-5 text-[0.9375rem] transition-colors duration-300 lg:flex lg:items-baseline lg:justify-between lg:rounded-none lg:border-0 lg:border-b lg:border-forest/15 lg:px-0 lg:py-3.5 lg:text-left lg:font-display lg:text-[1.875rem] lg:font-medium lg:leading-tight",
+                  "min-h-11 shrink-0 rounded-full border px-4 text-[0.875rem] transition-colors duration-300 sm:px-5 sm:text-[0.9375rem] lg:flex lg:items-baseline lg:justify-between lg:rounded-none lg:border-0 lg:border-b lg:border-forest/15 lg:px-0 lg:py-3.5 lg:text-left lg:font-display lg:text-[1.875rem] lg:font-medium lg:leading-tight",
                   selected
                     ? "border-forest bg-forest text-ivory lg:border-forest/15 lg:bg-transparent lg:text-forest"
                     : "border-forest/25 text-forest lg:text-forest/45 lg:hover:text-forest",
@@ -82,7 +82,8 @@ export function IngredientShowcase({
           })}
         </div>
 
-        <div className="relative mx-auto aspect-[4/5] w-[82%] max-w-md lg:w-full">
+        {/* Image */}
+        <div className="relative mx-auto aspect-[4/5] w-[72%] max-w-sm sm:w-[60%] lg:w-full">
           <div className="arch absolute inset-0 overflow-hidden bg-sand">
             <AnimatePresence initial={false}>
               <m.div
@@ -97,7 +98,7 @@ export function IngredientShowcase({
                   src={active.image}
                   alt={active.imageAlt}
                   fill
-                  sizes="(min-width: 1024px) 32vw, 82vw"
+                  sizes="(min-width: 1024px) 32vw, 72vw"
                   className="object-cover"
                 />
               </m.div>
@@ -106,6 +107,7 @@ export function IngredientShowcase({
           <ArchOutline className="-inset-2.5 size-[calc(100%+1.25rem)] text-gold" />
         </div>
 
+        {/* Panel */}
         <div
           role="tabpanel"
           id="ingredient-panel"
@@ -119,7 +121,7 @@ export function IngredientShowcase({
             </span>
             <i lang="la">{active.botanical}</i>
           </p>
-          <p className="mt-5 max-w-[42ch] text-[1.0625rem] leading-relaxed">
+          <p className="mt-4 max-w-[42ch] text-[1.0625rem] leading-relaxed sm:mt-5">
             {active.description}
           </p>
         </div>

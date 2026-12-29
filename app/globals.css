@@ -27,6 +27,7 @@
 @layer base {
   html {
     scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -93,7 +94,11 @@
 }
 
 @utility section-y {
-  padding-block: 4.5rem;
+  padding-block: 3rem;
+
+  @media (width >= 40rem) {
+    padding-block: 4.5rem;
+  }
 
   @media (width >= 64rem) {
     padding-block: 7rem;
@@ -162,6 +167,9 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  html {
     scroll-behavior: auto !important;
   }
 }
